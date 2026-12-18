@@ -4,91 +4,99 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>ALU360 | Architectural Collection</title>
+<title>ALU360 | Black & Silver Edition</title>
 
 <style>
-:root {
-    --silver: #c2c8ce;
-    --white: #ffffff;
-    --text: #28343e;
-    --muted: #77838e;
-    --border: #dce1e5;
-}
 
 * {
     box-sizing: border-box;
 }
 
+:root {
+    --silver: linear-gradient(
+        125deg,
+        #f4f5f6,
+        #939ba4,
+        #e8ebee,
+        #737b83
+    );
+}
+
 body {
     margin: 0;
-    background: #f2f4f6;
-    color: var(--text);
+    background: #090a0c;
+    color: #f2f3f5;
     font-family: "Segoe UI", Arial, sans-serif;
 }
 
 header {
     padding: 25px 6%;
-    background: linear-gradient(
-        115deg, #fff, #d4d9de, #fff, #bcc4cc
-    );
-    border-bottom: 1px solid white;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-bottom: 1px solid #30343a;
+    background: #101114;
 }
 
 .logo {
-    font-size: 30px;
-    letter-spacing: 6px;
+    font-size: 34px;
     font-weight: 300;
+    letter-spacing: 7px;
+    background: var(--silver);
+    -webkit-background-clip: text;
+    color: transparent;
 }
 
 .logo strong {
-    font-weight: 700;
+    font-weight: 800;
 }
 
-.subtitle {
+.edition {
     font-size: 10px;
-    letter-spacing: 4px;
-    margin-top: 5px;
+    letter-spacing: 3px;
+    color: #aeb4bd;
 }
 
 .hero {
-    text-align: center;
     padding: 45px 20px 30px;
+    text-align: center;
 }
 
 .hero h1 {
-    font-size: clamp(32px, 5vw, 58px);
     font-weight: 300;
+    font-size: clamp(32px, 5vw, 60px);
     letter-spacing: -2px;
     margin: 15px 0;
 }
 
 .hero p {
-    color: var(--muted);
+    color: #9ca3ad;
     line-height: 1.7;
 }
 
 .eyebrow {
-    font-size: 11px;
+    color: #9ca3ad;
+    font-size: 10px;
     letter-spacing: 4px;
-    color: var(--muted);
 }
 
 .layout {
-    max-width: 1500px;
+    max-width: 1450px;
     margin: auto;
-    padding: 20px;
     display: grid;
-    grid-template-columns: 1.6fr 1fr;
-    gap: 25px;
+    grid-template-columns: 1.5fr 1fr;
+    gap: 20px;
+    padding: 20px;
     align-items: start;
 }
 
 .card {
-    background: white;
-    border: 1px solid white;
-    border-radius: 28px;
+    background: linear-gradient(
+        145deg, #191b20, #101114
+    );
+    border: 1px solid #34373d;
+    border-radius: 26px;
     padding: 24px;
-    box-shadow: 0 15px 45px #25384b12;
 }
 
 .viewer {
@@ -97,72 +105,185 @@ header {
 }
 
 .viewer-header {
+    padding: 20px;
     display: flex;
     justify-content: space-between;
-    padding: 22px;
-    font-size: 11px;
+    font-size: 10px;
     letter-spacing: 2px;
+    color: #aeb4bd;
 }
 
-#scene {
-    height: 520px;
+#viewport {
+    height: 500px;
     position: relative;
-    background: radial-gradient(#fff, #dce2e7);
+    perspective: 1100px;
     overflow: hidden;
-}
-
-#scene canvas {
-    display: block;
     touch-action: none;
+    cursor: grab;
+    background: radial-gradient(
+        ellipse at center,
+        #626970 0%,
+        #292d32 45%,
+        #111317 85%
+    );
 }
 
-#loading {
+#viewport:active {
+    cursor: grabbing;
+}
+
+#world {
+    position: absolute;
+    left: 50%;
+    top: 55%;
+    width: 0;
+    height: 0;
+    transform-style: preserve-3d;
+}
+
+.part {
+    position: absolute;
+    transform-style: preserve-3d;
+}
+
+.face {
+    position: absolute;
+    backface-visibility: hidden;
+    border: 1px solid #ffffff12;
+}
+
+.opening {
+    position: absolute;
+    border: 5px solid #30353a;
+    background: #171c21;
+    transform-style: preserve-3d;
+    cursor: pointer;
+    padding: 0;
+    border-radius: 0;
+    box-shadow: 0 0 8px #0008;
+    overflow: visible;
+}
+
+.opening.selected {
+    outline: 2px solid white;
+    box-shadow: 0 0 15px #ffffff80;
+}
+
+.glass {
     position: absolute;
     inset: 0;
-    display: grid;
-    place-items: center;
-    color: #687782;
-    padding: 25px;
-    text-align: center;
+    background:
+        linear-gradient(
+            130deg,
+            #c5e3ee99,
+            transparent 35%,
+            #ffffff55 37%,
+            transparent 39%
+        ),
+        linear-gradient(
+            160deg,
+            #6c8c9d,
+            #394b56 48%,
+            #b69a72
+        );
+    border: 3px solid #333a40;
+    transition: transform .6s;
+    transform-origin: left center;
+}
+
+.wood {
+    background:
+        repeating-linear-gradient(
+            0deg,
+            transparent 0px,
+            transparent 25px,
+            #bfc5ca 26px,
+            #e4e7e9 28px,
+            transparent 29px
+        ),
+        repeating-linear-gradient(
+            90deg,
+            #62432d,
+            #8e6546 4px,
+            #795338 7px
+        );
+}
+
+.handle {
+    position: absolute;
+    width: 4px;
+    height: 30%;
+    right: 12%;
+    top: 35%;
+    background: var(--silver);
+    border-radius: 3px;
+    box-shadow: 2px 2px 3px #0008;
+}
+
+.marker {
+    position: absolute;
+    width: 22px;
+    height: 22px;
+    left: 50%;
+    top: 50%;
+    transform: translate(-50%, -50%)
+               translateZ(5px);
+    border-radius: 50%;
+    border: 1px solid white;
+    background: #111b;
+    color: white;
+    font-size: 17px;
+    line-height: 19px;
+    pointer-events: none;
 }
 
 .controls {
     display: flex;
-    justify-content: center;
     flex-wrap: wrap;
-    gap: 8px;
+    justify-content: center;
     padding: 18px;
+    gap: 8px;
 }
 
 button {
     font-family: inherit;
     cursor: pointer;
-    transition: .25s;
-}
-
-button:hover {
-    transform: translateY(-2px);
-    box-shadow: 0 6px 20px #25384b20;
 }
 
 .pill {
-    padding: 11px 17px;
+    border: 1px solid #454a51;
+    background: linear-gradient(
+        145deg, #30343b, #17191d
+    );
+    color: #dfe3e8;
     border-radius: 40px;
-    border: 1px solid var(--border);
-    background: linear-gradient(145deg, #fff, #e1e5e9);
-    color: var(--text);
+    padding: 11px 17px;
+    transition: .2s;
 }
 
+.pill:hover,
 .pill.active {
-    background: #344550;
-    color: white;
+    background: var(--silver);
+    color: #111;
 }
 
 .hint {
     text-align: center;
-    color: var(--muted);
+    padding: 0 15px 20px;
+    color: #9ca3ad;
     font-size: 12px;
-    padding: 0 20px 20px;
+}
+
+h2 {
+    font-size: 27px;
+    font-weight: 400;
+    margin: 12px 0;
+}
+
+.description {
+    color: #a6adb6;
+    font-size: 14px;
+    line-height: 1.6;
 }
 
 .catalog {
@@ -172,96 +293,91 @@ button:hover {
     margin: 20px 0;
 }
 
-h2 {
-    font-weight: 400;
-    font-size: 28px;
-    margin: 12px 0;
+.swatches {
+    display: flex;
+    gap: 13px;
+    margin: 15px 0;
 }
 
-.description {
-    color: var(--muted);
-    font-size: 14px;
-    line-height: 1.6;
+.swatch {
+    width: 38px;
+    height: 38px;
+    border: 2px solid #555;
+    border-radius: 50%;
+}
+
+.swatch.active {
+    outline: 2px solid white;
+    outline-offset: 3px;
 }
 
 .fields {
     display: grid;
     grid-template-columns: 1fr 1fr;
     gap: 15px;
-    margin-top: 22px;
+    margin: 24px 0;
 }
 
 label {
     font-size: 12px;
-    color: #64717b;
+    color: #b9bec6;
 }
 
-select, input[type="number"] {
+select,
+input[type="number"] {
     width: 100%;
-    border: 1px solid var(--border);
-    border-radius: 14px;
-    background: #f5f7f8;
     padding: 13px;
     margin-top: 7px;
+    border: 1px solid #3e4249;
+    border-radius: 14px;
+    background: #0c0e11;
+    color: #f4f5f6;
     font: inherit;
-    color: var(--text);
 }
 
-.swatches {
-    display: flex;
-    gap: 13px;
-    margin: 15px 0 25px;
-}
-
-.swatch {
-    width: 38px;
-    height: 38px;
-    border-radius: 50%;
-    border: 3px solid white;
-    box-shadow: 0 0 0 1px #c4cbd1;
-}
-
-.swatch.active {
-    box-shadow: 0 0 0 2px #344550;
+input[type="checkbox"] {
+    accent-color: #bfc5cc;
 }
 
 .price {
-    font-size: 38px;
-    letter-spacing: -1.5px;
-    margin: 12px 0;
+    font-size: 40px;
+    font-weight: 300;
+    margin: 10px 0;
+    color: #e3e6eb;
 }
 
-.main-button {
+.primary {
     width: 100%;
     padding: 16px;
-    margin-top: 12px;
+    border: 1px solid #b4bac2;
     border-radius: 40px;
-    border: 1px solid #71808b;
-    background: linear-gradient(
-        110deg, #788791, #35434e, #667681
-    );
-    color: white;
+    background: var(--silver);
+    color: #111317;
     font-size: 14px;
-    font-weight: 600;
+    font-weight: 700;
+    margin-top: 15px;
+}
+
+.primary:hover {
+    filter: brightness(1.15);
 }
 
 .summary {
-    max-width: 1460px;
-    margin: 10px auto 30px;
-    padding: 30px;
-    border-radius: 28px;
-    background: linear-gradient(
-        120deg, #dce1e6, #fff, #e0e5e9
-    );
+    max-width: 1410px;
+    margin: 15px auto;
+    padding: 28px;
+    border: 1px solid #34373d;
+    border-radius: 26px;
+    background: #14161a;
 }
 
 .cart-row {
     display: flex;
-    align-items: center;
     justify-content: space-between;
+    align-items: center;
     gap: 12px;
-    border-bottom: 1px solid #d4dbe0;
     padding: 15px 0;
+    border-bottom: 1px solid #34373d;
     font-size: 13px;
 }
 
@@ -271,881 +387,883 @@ select, input[type="number"] {
 }
 
 footer {
-    padding: 35px;
     text-align: center;
+    padding: 35px;
+    color: #777e87;
     font-size: 10px;
     letter-spacing: 3px;
-    color: var(--muted);
 }
 
 @media(max-width: 850px) {
+
     .layout {
         grid-template-columns: 1fr;
         padding: 12px;
     }
 
-    #scene {
+    #viewport {
         height: 390px;
-    }
-
-    .card {
-        border-radius: 22px;
     }
 
     .summary {
         margin: 12px;
     }
-}
-</style>
 
-<script type="importmap">
-{
-    "imports": {
-        "three": "https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js",
-        "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"
+    .edition {
+        font-size: 8px;
+    }
+
+    .logo {
+        font-size: 25px;
     }
 }
-</script>
+
+</style>
 </head>
 
 <body>
 
 <header>
     <div class="logo">ALU<strong>360</strong></div>
-    <div class="subtitle">ARCHITECTURAL COLLECTION</div>
+    <div class="edition">BLACK & SILVER</div>
 </header>
 
 <section class="hero">
-    <div class="eyebrow">DISEÑO · PRECISIÓN · CALIDAD</div>
-    <h1>La arquitectura de tus espacios.</h1>
-    <p>Explorá una vivienda interactiva.<br>
-    Personalizá tus aberturas y diseñá tu proyecto.</p>
+
+    <div class="eyebrow">
+        ARCHITECTURAL COLLECTION / 2027
+    </div>
+
+    <h1>Diseño sin límites.</h1>
+
+    <p>
+        Precisión. Elegancia. Arquitectura.<br>
+        Descubrí una nueva forma de elegir tus aberturas.
+    </p>
+
 </section>
 
 <main class="layout">
 
-    <section class="card viewer">
+<section class="card viewer">
 
-        <div class="viewer-header">
-            <span>RESIDENCIA PREMIUM / 01</span>
-            <span>360° INTERACTIVO</span>
-        </div>
+    <div class="viewer-header">
+        <span>RESIDENCIA PREMIUM</span>
+        <span>360° INTERACTIVO</span>
+    </div>
 
-        <div id="scene">
-            <div id="loading">
-                Cargando residencia 3D...
-            </div>
-        </div>
+    <div id="viewport">
+        <div id="world"></div>
+    </div>
 
-        <div class="controls">
-            <button class="pill" id="front">Frente</button>
-            <button class="pill" id="side">Lateral</button>
-            <button class="pill" id="back">Contrafrente</button>
-            <button class="pill" id="top">Vista aérea</button>
-            <button class="pill" id="reset">Restablecer</button>
-        </div>
+    <div class="controls">
 
-        <div class="hint">
-            Arrastrá en cualquier dirección para girar.
-            Usá dos dedos o la rueda del mouse para acercarte.
-            Tocá una abertura para seleccionarla.
-        </div>
-
-    </section>
-
-    <section class="card">
-
-        <div class="eyebrow">CONFIGURADOR PERSONALIZADO</div>
-
-        <h2 id="productName">Puerta de ingreso</h2>
-
-        <p class="description" id="description"></p>
-
-        <div class="catalog" id="catalog"></div>
-
-        <button class="pill" id="animate">
-            Visualizar movimiento
+        <button class="pill" onclick="view(0, -8)">
+            Frente
         </button>
 
-        <p style="font-size:13px;margin-top:25px">
-            Terminación del aluminio
-        </p>
+        <button class="pill" onclick="view(-90, -8)">
+            Lateral
+        </button>
 
-        <div class="swatches" id="swatches"></div>
-        <div id="finishName" class="description"></div>
+        <button class="pill" onclick="view(180, -8)">
+            Contrafrente
+        </button>
 
-        <div class="fields">
+        <button class="pill" onclick="view(-35, -65)">
+            Vista aérea
+        </button>
 
-            <label>Línea de aluminio
-                <select id="line">
-                    <option value="0.8">Herrero</option>
-                    <option value="1" selected>Módena</option>
-                    <option value="1.45">A30 New</option>
-                    <option value="1.8">A40</option>
-                    <option value="2.2">RPT</option>
-                </select>
+        <button class="pill" onclick="zoomBy(0.15)">
+            +
+        </button>
+
+        <button class="pill" onclick="zoomBy(-0.15)">
+            −
+        </button>
+
+        <button class="pill" onclick="resetView()">
+            Restablecer
+        </button>
+
+    </div>
+
+    <div class="hint">
+        Arrastrá para girar la vivienda.
+        Tocá los puntos de las aberturas para seleccionarlas.
+    </div>
+
+</section>
+
+<section class="card">
+
+    <div class="eyebrow">
+        CONFIGURADOR PREMIUM
+    </div>
+
+    <h2 id="productName"></h2>
+
+    <p class="description" id="description"></p>
+
+    <div class="catalog" id="catalog"></div>
+
+    <button class="pill" onclick="toggleOpening()">
+        Abrir / Cerrar
+    </button>
+
+    <p style="font-size:13px;margin-top:25px">
+        Terminaciones disponibles
+    </p>
+
+    <div class="swatches" id="swatches"></div>
+
+    <div class="description" id="finishName"></div>
+
+    <div class="fields">
+
+        <label>Línea de aluminio
+            <select id="line">
+                <option value="0.8">Herrero</option>
+                <option value="1" selected>Módena</option>
+                <option value="1.45">A30 New</option>
+                <option value="1.8">A40</option>
+                <option value="2.2">RPT</option>
+            </select>
+        </label>
+
+        <label>Vidrio
+            <select id="glass">
+                <option value="1">Simple</option>
+                <option value="1.6">DVH</option>
+            </select>
+        </label>
+
+        <label>Ancho (cm)
+            <input id="width" type="number"
+                   min="30" max="600" value="160">
+        </label>
+
+        <label>Alto (cm)
+            <input id="height" type="number"
+                   min="30" max="350" value="220">
+        </label>
+
+        <label>Cantidad
+            <input id="quantity" type="number"
+                   min="1" max="50" value="1">
+        </label>
+
+        <div style="display:grid;gap:12px">
+
+            <label>
+                <input type="checkbox" id="mesh">
+                Mosquitero
             </label>
 
-            <label>Vidrio
-                <select id="glass">
-                    <option value="1">Simple</option>
-                    <option value="1.6">DVH</option>
-                </select>
+            <label>
+                <input type="checkbox" id="install">
+                Instalación
             </label>
-
-            <label>Ancho (cm)
-                <input type="number" id="width"
-                       value="160" min="30" max="600">
-            </label>
-
-            <label>Alto (cm)
-                <input type="number" id="height"
-                       value="220" min="30" max="350">
-            </label>
-
-            <label>Cantidad
-                <input type="number" id="quantity"
-                       value="1" min="1" max="50">
-            </label>
-
-            <div style="display:grid;gap:12px">
-                <label>
-                    <input type="checkbox" id="mesh">
-                    Mosquitero
-                </label>
-
-                <label>
-                    <input type="checkbox" id="install">
-                    Instalación
-                </label>
-            </div>
 
         </div>
 
-        <hr style="border:0;border-top:1px solid #ddd;margin:25px 0">
+    </div>
 
-        <div class="eyebrow">PRECIO ESTIMADO</div>
+    <div class="eyebrow">PRECIO ESTIMADO</div>
 
-        <div class="price" id="price">$0</div>
+    <div class="price" id="price">$0</div>
 
-        <small style="color:#87919a">
-            Valores ficticios en pesos argentinos.
-        </small>
+    <small style="color:#858c95">
+        Precios ficticios. Demostración comercial.
+    </small>
 
-        <button class="main-button" id="add">
-            Agregar a mi proyecto +
-        </button>
+    <button class="primary" onclick="addProduct()">
+        Agregar a mi proyecto +
+    </button>
 
-    </section>
+</section>
 
 </main>
 
 <section class="summary">
+
     <h2>Mi proyecto</h2>
+
     <div id="cart"></div>
+
     <div id="total">Total: $0</div>
 
-    <button class="main-button" id="whatsapp">
+    <button class="primary" onclick="sendWhatsApp()">
         Solicitar presupuesto por WhatsApp
     </button>
+
 </section>
 
 <footer>
-    ALU360 — ARCHITECTURAL EXPERIENCE 2027
+    ALU360 — BLACK & SILVER EDITION
 </footer>
 
-<script type="module">
-
-import * as THREE from "three";
-import { OrbitControls } from
-    "three/addons/controls/OrbitControls.js";
-import { RoomEnvironment } from
-    "three/addons/environments/RoomEnvironment.js";
+<script>
 
 const $ = id => document.getElementById(id);
 
-// Colocar aquí el número comercial.
-// Ejemplo de formato: 549351XXXXXXX
+const world = $("world");
+const viewport = $("viewport");
+
 const TELEFONO = "";
 
 const products = [
     {
         name: "Puerta de ingreso",
         description: "Puerta doble símil madera con detalles de aluminio pulido.",
-        width: 160, height: 220, price: 170000
+        w: 160, h: 220, price: 170000
     },
     {
         name: "Ventana corrediza",
-        description: "Ventana de dos hojas con perfiles de aluminio.",
-        width: 150, height: 110, price: 135000
+        description: "Sistema de dos hojas con perfiles de aluminio.",
+        w: 150, h: 110, price: 135000
     },
     {
         name: "Puerta ventana",
-        description: "Sistema corredizo panorámico para living y jardín.",
-        width: 240, height: 220, price: 155000
+        description: "Abertura panorámica para living y jardín.",
+        w: 240, h: 220, price: 155000
     },
     {
         name: "Paño fijo",
         description: "Superficie vidriada de grandes dimensiones.",
-        width: 180, height: 150, price: 110000
+        w: 180, h: 150, price: 110000
     },
     {
         name: "Oscilobatiente",
-        description: "Abertura con ventilación regulable.",
-        width: 120, height: 130, price: 190000
+        description: "Sistema de ventilación regulable.",
+        w: 120, h: 130, price: 190000
     },
     {
         name: "Proyectante",
         description: "Ventana compacta para baños y lavaderos.",
-        width: 80, height: 60, price: 160000
+        w: 80, h: 60, price: 160000
     },
     {
         name: "Cerramiento",
-        description: "Cerramiento panorámico para galerías y quinchos.",
-        width: 300, height: 220, price: 175000
+        description: "Cerramiento panorámico para galerías.",
+        w: 300, h: 220, price: 175000
     },
     {
         name: "Ventana de abrir",
         description: "Ventana con apertura lateral.",
-        width: 120, height: 120, price: 145000
+        w: 120, h: 120, price: 145000
     }
 ];
 
 const finishes = [
-    ["Negro mate", "#252b30"],
-    ["Aluminio natural", "#bfc8ce"],
-    ["Blanco perla", "#f1f0eb"],
-    ["Gris grafito", "#626b73"],
+    ["Negro mate", "#25282c"],
+    ["Aluminio pulido", "#c5cbd1"],
+    ["Blanco perla", "#efefed"],
+    ["Gris grafito", "#656c74"],
     ["Símil madera", "#95623e"]
 ];
 
+const openings = [];
+const chosenFinishes = products.map(() => 0);
+
 let selected = 0;
-let finish = 4;
 let cart = [];
 
-const openings = [];
-const clickable = [];
+let rotationX = -15;
+let rotationY = -28;
+let zoom = 1;
 
-const container = $("scene");
-const scene = new THREE.Scene();
+function updateWorld() {
 
-scene.background = new THREE.Color("#e7ebee");
-
-const camera = new THREE.PerspectiveCamera(
-    40, 1, 0.1, 100
-);
-
-camera.position.set(12, 8, 15);
-
-const renderer = new THREE.WebGLRenderer({
-    antialias: true
-});
-
-renderer.setPixelRatio(
-    Math.min(window.devicePixelRatio, 2)
-);
-
-renderer.shadowMap.enabled = true;
-renderer.shadowMap.type = THREE.PCFSoftShadowMap;
-renderer.toneMapping = THREE.ACESFilmicToneMapping;
-renderer.toneMappingExposure = 1.25;
-
-container.appendChild(renderer.domElement);
-$("loading").style.display = "none";
-
-const controls = new OrbitControls(
-    camera, renderer.domElement
-);
-
-controls.target.set(0, 2.3, 0);
-controls.enableDamping = true;
-controls.dampingFactor = 0.07;
-controls.enablePan = true;
-controls.minDistance = 5;
-controls.maxDistance = 30;
-controls.minPolarAngle = 0.05;
-controls.maxPolarAngle = Math.PI / 2 - 0.025;
-controls.update();
-
-// Iluminación ambiental y reflejos
-
-const pmrem = new THREE.PMREMGenerator(renderer);
-
-const environment = pmrem.fromScene(
-    new RoomEnvironment(), 0.04
-);
-
-scene.environment = environment.texture;
-
-scene.add(
-    new THREE.HemisphereLight(
-        0xffffff, 0x92979b, 2
-    )
-);
-
-const sun = new THREE.DirectionalLight(
-    0xfff3df, 3
-);
-
-sun.position.set(8, 15, 10);
-sun.castShadow = true;
-
-sun.shadow.mapSize.set(1024, 1024);
-sun.shadow.camera.left = -12;
-sun.shadow.camera.right = 12;
-sun.shadow.camera.top = 12;
-sun.shadow.camera.bottom = -12;
-sun.shadow.normalBias = 0.03;
-
-scene.add(sun);
-
-// Materiales arquitectónicos
-
-function material(color, metalness = 0, roughness = 0.6) {
-    return new THREE.MeshStandardMaterial({
-        color, metalness, roughness
-    });
-}
-
-const white = material("#eeede8");
-const concrete = material("#b8b9b7");
-const black = material("#252a2e", 0.7, 0.25);
-const silver = material("#c8d0d5", 0.95, 0.2);
-const wood = material("#95603b", 0.05, 0.45);
-const ground = material("#b7bdb9");
-const grass = material("#788e69");
-
-const glazing = new THREE.MeshPhysicalMaterial({
-    color: "#8baab9",
-    metalness: 0.25,
-    roughness: 0.12,
-    transparent: true,
-    opacity: 0.78,
-    clearcoat: 1,
-    envMapIntensity: 1.5
-});
-
-// Textura de piedra generada por código
-
-function stoneTexture() {
-
-    const canvas = document.createElement("canvas");
-
-    canvas.width = 512;
-    canvas.height = 512;
-
-    const ctx = canvas.getContext("2d");
-
-    ctx.fillStyle = "#77736d";
-    ctx.fillRect(0, 0, 512, 512);
-
-    const colors = [
-        "#9a948a", "#aaa39a", "#777b79",
-        "#b4aa99", "#8b8277", "#666c6b"
-    ];
-
-    for (let y = 0; y < 512; y += 25) {
-
-        let x = -Math.random() * 80;
-
-        while (x < 512) {
-
-            const w = 45 + Math.random() * 110;
-
-            ctx.fillStyle = colors[
-                Math.floor(Math.random() * colors.length)
-            ];
-
-            ctx.fillRect(x + 1, y + 1, w - 2, 23);
-
-            ctx.fillStyle = "#ffffff20";
-            ctx.fillRect(x + 2, y + 2, w - 4, 3);
-
-            x += w;
-        }
-    }
-
-    const texture = new THREE.CanvasTexture(canvas);
-
-    texture.colorSpace = THREE.SRGBColorSpace;
-
-    return texture;
-}
-
-const stone = new THREE.MeshStandardMaterial({
-    map: stoneTexture(),
-    roughness: 0.95
-});
-
-// Función para construir piezas
-
-function box(w, h, d, x, y, z, mat, parent = scene) {
-
-    const mesh = new THREE.Mesh(
-        new THREE.BoxGeometry(w, h, d),
-        mat
+    const responsive = Math.min(
+        1, viewport.clientWidth / 560
     );
 
-    mesh.position.set(x, y, z);
-    mesh.castShadow = true;
-    mesh.receiveShadow = true;
-
-    parent.add(mesh);
-
-    return mesh;
+    world.style.transform =
+        "scale(" + zoom * responsive + ")" +
+        " rotateX(" + rotationX + "deg)" +
+        " rotateY(" + rotationY + "deg)";
 }
 
-// Terreno y estructura de la vivienda
+function view(y, x) {
+    rotationY = y;
+    rotationX = x;
+    updateWorld();
+}
 
-box(200, 0.15, 200, 0, -0.3, 0, ground);
+function zoomBy(amount) {
 
-box(11, 0.25, 9, 0, -0.1, 0, grass);
+    zoom = Math.max(
+        0.5, Math.min(2.5, zoom + amount)
+    );
 
-box(9.6, 0.2, 7.6, 0, 0.05, 0, concrete);
+    updateWorld();
+}
+
+function resetView() {
+    rotationX = -15;
+    rotationY = -28;
+    zoom = 1;
+    updateWorld();
+}
+
+// Construcción de geometría tridimensional
+
+function cuboid(w, h, d, x, y, z, colors) {
+
+    const part = document.createElement("div");
+
+    part.className = "part";
+
+    part.style.transform =
+        `translate3d(${x}px,${y}px,${z}px)`;
+
+    const faces = [
+        [w,h,`translateZ(${d/2}px)`],
+        [w,h,`rotateY(180deg) translateZ(${d/2}px)`],
+        [d,h,`rotateY(90deg) translateZ(${w/2}px)`],
+        [d,h,`rotateY(-90deg) translateZ(${w/2}px)`],
+        [w,d,`rotateX(90deg) translateZ(${h/2}px)`],
+        [w,d,`rotateX(-90deg) translateZ(${h/2}px)`]
+    ];
+
+    faces.forEach((f,i) => {
+
+        const face = document.createElement("div");
+
+        face.className = "face";
+        face.style.width = f[0] + "px";
+        face.style.height = f[1] + "px";
+        face.style.left = -f[0]/2 + "px";
+        face.style.top = -f[1]/2 + "px";
+        face.style.transform = f[2];
+
+        face.style.background = Array.isArray(colors)
+            ? colors[i] || colors[0]
+            : colors;
+
+        part.appendChild(face);
+    });
+
+    world.appendChild(part);
+
+    return part;
+}
+
+const concrete = [
+    "#d4d5d3",
+    "#b6b8b7",
+    "#a3a6a6",
+    "#c3c5c3",
+    "#e4e5e3",
+    "#858989"
+];
+
+const graphite = [
+    "#34393e",
+    "#252a2e",
+    "#24282c",
+    "#41474c",
+    "#62686c",
+    "#17191c"
+];
+
+const stone =
+    "repeating-linear-gradient(0deg," +
+    "#77746d 0px,#a19c92 8px," +
+    "#6b6963 9px,#8d8980 16px," +
+    "#4d4c48 17px)";
+
+// Base y terreno
+
+cuboid(
+    450, 12, 330,
+    0, 150, 0,
+    ["#555b5d","#414749","#444a4b",
+     "#555b5d","#777d7c","#333"]
+);
 
 // Planta baja
 
-box(8.8, 2.8, 6.5, 0, 1.5, 0, white);
+cuboid(
+    350, 130, 240,
+    0, 79, 0, concrete
+);
 
 // Planta alta
 
-box(8.2, 2.65, 5.8, 0, 4.15, -0.15, white);
+cuboid(
+    325, 120, 220,
+    0, -56, -10, concrete
+);
 
-// Losas y techo
+// Losas
 
-box(9.2, 0.28, 7, 0, 2.98, 0, concrete);
+cuboid(
+    370, 13, 260,
+    0, 7, 0, graphite
+);
 
-box(8.6, 0.3, 6.2, 0, 5.6, -0.15, white);
+cuboid(
+    345, 15, 240,
+    0, -123, -10, graphite
+);
 
-// Revestimiento de piedra en el ingreso
+// Piedra natural en la entrada
 
-box(3.6, 2.8, 0.12, -2.25, 1.5, 3.29, stone);
+cuboid(
+    145, 128, 8,
+    -95, 79, 123, stone
+);
 
 // Marquesina
 
-box(4, 0.18, 1.5, -2.25, 2.8, 3.65, wood);
+cuboid(
+    155, 9, 65,
+    -95, 15, 140, graphite
+);
 
-// Camino de entrada
+// Luz cálida
 
-box(2.8, 0.08, 2.4, -2.25, 0.13, 4.2, concrete);
+cuboid(
+    135, 3, 4,
+    -95, 21, 165, "#ffdda0"
+);
 
-// Construcción de aberturas seleccionables
+// Escalón principal
+
+cuboid(
+    140, 7, 55,
+    -95, 141, 146, "#9fa3a4"
+);
+
+// Aberturas interactivas
 
 function createOpening(
-    id, x, y, z, w, h, rotation, divisions, door = false
+    id, w, h, x, y, z, angle, leaves, wooden
 ) {
 
-    const group = new THREE.Group();
+    const anchor = document.createElement("div");
 
-    group.position.set(x, y, z);
-    group.rotation.y = rotation;
+    anchor.className = "part";
 
-    scene.add(group);
+    anchor.style.transform =
+        `translate3d(${x}px,${y}px,${z}px)
+         rotateY(${angle}deg)`;
 
-    const frames = [];
-    const moving = [];
+    const opening = document.createElement("button");
 
-    const frameMaterial = black.clone();
+    opening.className = "opening";
+    opening.title = products[id].name;
 
-    const thickness = 0.075;
+    opening.setAttribute(
+        "aria-label", products[id].name
+    );
 
-    function frame(w, h, x, y) {
+    opening.style.width = w + "px";
+    opening.style.height = h + "px";
+    opening.style.left = -w/2 + "px";
+    opening.style.top = -h/2 + "px";
 
-        const part = box(
-            w, h, 0.13, x, y, 0.08,
-            frameMaterial, group
-        );
+    const panels = [];
 
-        frames.push(part);
+    for(let i=0; i<leaves; i++) {
 
-        return part;
-    }
+        const panel = document.createElement("div");
 
-    frame(w, thickness, 0, h / 2);
-    frame(w, thickness, 0, -h / 2);
-    frame(thickness, h, -w / 2, 0);
-    frame(thickness, h, w / 2, 0);
+        panel.className = wooden
+            ? "glass wood"
+            : "glass";
 
-    const leafWidth = w / divisions;
+        panel.style.left = i*100/leaves + "%";
+        panel.style.width = 100/leaves + "%";
+        panel.style.right = "auto";
 
-    for (let i = 0; i < divisions; i++) {
+        if(wooden) {
 
-        const leaf = new THREE.Group();
+            const handle =
+                document.createElement("div");
 
-        leaf.position.x =
-            -w / 2 + leafWidth * (i + 0.5);
+            handle.className = "handle";
 
-        group.add(leaf);
-
-        const panel = box(
-            leafWidth - 0.08,
-            h - 0.12,
-            0.065,
-            0, 0, 0.1,
-            door ? wood : glazing,
-            leaf
-        );
-
-        if (door) {
-
-            for (let k = 1; k <= 6; k++) {
-
-                box(
-                    leafWidth - 0.15,
-                    0.035,
-                    0.02,
-                    0,
-                    -h / 2 + k * h / 7,
-                    0.145,
-                    silver,
-                    leaf
-                );
+            if(i === 1) {
+                handle.style.right = "auto";
+                handle.style.left = "12%";
             }
 
-            box(
-                0.035, 0.65, 0.08,
-                i === 0 ? leafWidth * 0.32 :
-                -leafWidth * 0.32,
-                0, 0.18, silver, leaf
-            );
-
-        } else {
-
-            box(
-                0.045, h - 0.1, 0.09,
-                -leafWidth / 2 + 0.025,
-                0, 0.11, frameMaterial, leaf
-            );
-
-            box(
-                0.045, h - 0.1, 0.09,
-                leafWidth / 2 - 0.025,
-                0, 0.11, frameMaterial, leaf
-            );
+            panel.appendChild(handle);
         }
 
-        moving.push({
-            mesh: leaf,
-            original: leaf.position.x
-        });
+        opening.appendChild(panel);
+        panels.push(panel);
     }
 
-    group.traverse(obj => {
+    const marker = document.createElement("span");
 
-        if (obj.isMesh) {
-            obj.userData.product = id;
-            clickable.push(obj);
+    marker.className = "marker";
+    marker.textContent = "+";
+
+    opening.appendChild(marker);
+
+    opening.addEventListener("click", event => {
+
+        event.stopPropagation();
+
+        if(!dragMoved) {
+            choose(id);
         }
     });
 
+    anchor.appendChild(opening);
+    world.appendChild(anchor);
+
     openings[id] = {
-        group,
-        frames,
-        moving,
-        material: frameMaterial,
-        open: false,
-        width: w
+        element: opening,
+        panels: panels,
+        open: false
     };
-
-    return group;
 }
 
-// Puerta principal doble
+// Puerta doble de ingreso
 
 createOpening(
-    0, -2.25, 1.45, 3.38,
-    1.65, 2.45, 0, 2, true
+    0, 84, 110,
+    -95, 89, 129, 0, 2, true
 );
 
-// Paños fijos alrededor de la puerta
-
-box(
-    0.48, 2.45, 0.09,
-    -3.35, 1.45, 3.39, glazing
-);
-
-box(
-    0.48, 2.45, 0.09,
-    -1.15, 1.45, 3.39, glazing
-);
-
-// Ventanas y cerramientos
+// Ventana frontal
 
 createOpening(
-    1, 2.25, 1.75, 3.32,
-    2.5, 1.25, 0, 2
+    1, 125, 70,
+    85, 67, 122, 0, 2, false
 );
+
+// Puerta ventana lateral
 
 createOpening(
-    2, 4.43, 1.5, 0.6,
-    3.8, 2.5, Math.PI / 2, 3
+    2, 160, 115,
+    177, 82, 0, 90, 3, false
 );
+
+// Ventanal superior
 
 createOpening(
-    3, -2.1, 4.15, 2.79,
-    3.3, 2.15, 0, 2
+    3, 145, 94,
+    -78, -55, 102, 0, 2, false
 );
+
+// Oscilobatiente
 
 createOpening(
-    4, 2.1, 4.15, 2.79,
-    2.6, 1.9, 0, 2
+    4, 120, 85,
+    80, -55, 102, 0, 2, false
 );
+
+// Proyectante lateral
 
 createOpening(
-    5, 4.13, 4.3, -0.7,
-    1.4, 0.8, Math.PI / 2, 1
+    5, 90, 45,
+    164, -55, -10, 90, 1, false
 );
+
+// Cerramiento trasero
 
 createOpening(
-    6, 0, 1.5, -3.32,
-    7.2, 2.5, Math.PI, 4
+    6, 300, 110,
+    0, 84, -122, 180, 4, false
 );
+
+// Ventana lateral izquierda
 
 createOpening(
-    7, -4.43, 1.8, -0.3,
-    2.1, 1.4, -Math.PI / 2, 2
+    7, 125, 75,
+    -177, 75, 0, -90, 2, false
 );
 
-// Parasoles horizontales de aluminio
+// Parasoles de aluminio
 
-for (let i = 0; i < 12; i++) {
+for(let i=0; i<7; i++) {
 
-    box(
-        2.7, 0.045, 0.12,
-        2.1, 3.25 + i * 0.16,
-        2.99, black
+    cuboid(
+        130, 3, 8,
+        80, -93+i*12, 113,
+        graphite
     );
 }
 
-// Luces cálidas decorativas
+// Detalles decorativos
 
-const warm = new THREE.MeshStandardMaterial({
-    color: "#ffe4ae",
-    emissive: "#ffb45a",
-    emissiveIntensity: 1.7
-});
+cuboid(
+    12, 120, 12,
+    168, 78, 126, graphite
+);
 
-box(3.4, 0.035, 0.045,
-    -2.25, 2.68, 4.15, warm);
+cuboid(
+    12, 120, 12,
+    -168, 78, 126, graphite
+);
 
-box(7.5, 0.035, 0.045,
-    0, 2.8, -3.45, warm);
+cuboid(
+    30, 28, 30,
+    -180, 130, 155, "#64696a"
+);
 
-// Maceteros y vegetación
+cuboid(
+    23, 35, 23,
+    -180, 100, 155, "#4b6545"
+);
 
-function planter(x, z) {
+// Rotación mediante mouse y pantalla táctil
 
-    const pot = new THREE.Mesh(
-        new THREE.CylinderGeometry(
-            0.32, 0.23, 0.55, 24
-        ),
-        material("#8b7765")
-    );
+let dragging = false;
+let dragMoved = false;
+let lastX = 0;
+let lastY = 0;
+let startX = 0;
+let startY = 0;
 
-    pot.position.set(x, 0.4, z);
+viewport.addEventListener(
+    "pointerdown", event => {
 
-    scene.add(pot);
+        dragging = true;
+        dragMoved = false;
 
-    const leaves = new THREE.Mesh(
-        new THREE.IcosahedronGeometry(0.43, 2),
-        material("#526f43")
-    );
+        lastX = startX = event.clientX;
+        lastY = startY = event.clientY;
+    }
+);
 
-    leaves.position.set(x, 0.95, z);
-    leaves.castShadow = true;
+window.addEventListener(
+    "pointermove", event => {
 
-    scene.add(leaves);
-}
+        if(!dragging) return;
 
-planter(-4.1, 3.9);
-planter(-0.4, 3.9);
-planter(4.7, -2.8);
+        if(Math.hypot(
+            event.clientX-startX,
+            event.clientY-startY
+        ) > 5) {
 
-// Selección de productos
+            dragMoved = true;
+        }
 
-function choose(id) {
+        if(!dragMoved) return;
 
-    selected = id;
+        rotationY +=
+            (event.clientX-lastX)*0.5;
 
-    const p = products[id];
+        rotationX -=
+            (event.clientY-lastY)*0.4;
 
-    $("productName").textContent = p.name;
-    $("description").textContent = p.description;
-    $("width").value = p.width;
-    $("height").value = p.height;
-
-    [...$("catalog").children].forEach((b, i) => {
-        b.classList.toggle("active", i === id);
-    });
-
-    openings.forEach((opening, i) => {
-
-        opening.material.emissive.set(
-            i === id ? "#647e91" : "#000000"
+        rotationX = Math.max(
+            -85, Math.min(35, rotationX)
         );
 
-        opening.material.emissiveIntensity =
-            i === id ? 0.4 : 0;
-    });
+        lastX = event.clientX;
+        lastY = event.clientY;
 
-    calculate();
-}
+        updateWorld();
+    }
+);
 
-products.forEach((p, i) => {
+window.addEventListener(
+    "pointerup", () => dragging = false
+);
+
+window.addEventListener(
+    "pointercancel", () => dragging = false
+);
+
+viewport.addEventListener(
+    "wheel", event => {
+
+        event.preventDefault();
+
+        zoomBy(event.deltaY > 0 ? -0.08 : 0.08);
+
+    }, {passive:false}
+);
+
+window.addEventListener("resize", updateWorld);
+
+// Catálogo
+
+products.forEach((product,id) => {
 
     const button = document.createElement("button");
 
     button.className = "pill";
-    button.textContent = p.name;
-    button.onclick = () => choose(i);
+    button.textContent = product.name;
+
+    button.onclick = () => choose(id);
 
     $("catalog").appendChild(button);
 });
 
-finishes.forEach((f, i) => {
+finishes.forEach((finish,id) => {
 
     const button = document.createElement("button");
 
     button.className = "swatch";
-    button.title = f[0];
-    button.style.background = f[1];
+    button.style.background = finish[1];
+    button.title = finish[0];
 
     button.onclick = () => {
 
-        finish = i;
+        chosenFinishes[selected] = id;
 
-        openings[selected].material.color.set(f[1]);
+        const opening = openings[selected];
 
-        $("finishName").textContent = f[0];
+        opening.element.style.borderColor = finish[1];
 
-        [...$("swatches").children].forEach((b, j) => {
-            b.classList.toggle("active", j === i);
+        opening.panels.forEach(panel => {
+            panel.style.borderColor = finish[1];
         });
+
+        updateFinishes();
     };
 
     $("swatches").appendChild(button);
 });
 
-// Selección directa sobre la vivienda
+function updateFinishes() {
 
-const raycaster = new THREE.Raycaster();
-const pointer = new THREE.Vector2();
+    const finish = chosenFinishes[selected];
 
-let startX = 0;
-let startY = 0;
+    $("finishName").textContent =
+        finishes[finish][0];
 
-renderer.domElement.addEventListener(
-    "pointerdown", event => {
-
-        startX = event.clientX;
-        startY = event.clientY;
-    }
-);
-
-renderer.domElement.addEventListener(
-    "pointerup", event => {
-
-        if (
-            Math.hypot(
-                event.clientX - startX,
-                event.clientY - startY
-            ) > 7
-        ) return;
-
-        const rect =
-            renderer.domElement.getBoundingClientRect();
-
-        pointer.x =
-            (event.clientX - rect.left) / rect.width * 2 - 1;
-
-        pointer.y =
-            -(event.clientY - rect.top) / rect.height * 2 + 1;
-
-        raycaster.setFromCamera(pointer, camera);
-
-        const hits = raycaster.intersectObjects(
-            scene.children, true
-        );
-
-        if (hits.length) {
-
-            const id = hits[0].object.userData.product;
-
-            if (id !== undefined) {
-                choose(id);
-            }
+    [...$("swatches").children].forEach(
+        (button,id) => {
+            button.classList.toggle(
+                "active", id === finish
+            );
         }
-    }
-);
-
-// Posiciones de cámara
-
-let cameraGoal = null;
-
-function moveCamera(x, y, z) {
-    cameraGoal = new THREE.Vector3(x, y, z);
+    );
 }
 
-controls.addEventListener("start", () => {
-    cameraGoal = null;
-});
+function choose(id) {
 
-$("front").onclick = () => moveCamera(0, 4.5, 16);
-$("side").onclick = () => moveCamera(16, 5, 0);
-$("back").onclick = () => moveCamera(0, 5, -16);
-$("top").onclick = () => moveCamera(0, 20, 0.5);
-$("reset").onclick = () => moveCamera(12, 8, 15);
+    selected = id;
 
-// Animación de hojas
+    const product = products[id];
 
-$("animate").onclick = () => {
+    $("productName").textContent = product.name;
 
-    if (selected === 3) {
-        alert("El paño fijo no tiene hojas móviles.");
+    $("description").textContent =
+        product.description;
+
+    $("width").value = product.w;
+    $("height").value = product.h;
+
+    openings.forEach((opening,i) => {
+
+        opening.element.classList.toggle(
+            "selected", i === id
+        );
+    });
+
+    [...$("catalog").children].forEach(
+        (button,i) => {
+
+            button.classList.toggle(
+                "active", i === id
+            );
+        }
+    );
+
+    updateFinishes();
+    calculate();
+}
+
+// Animaciones
+
+function toggleOpening() {
+
+    if(selected === 3) {
+
+        alert("El paño fijo no tiene apertura.");
         return;
     }
 
     const opening = openings[selected];
 
     opening.open = !opening.open;
-};
+
+    opening.panels.forEach((panel,i) => {
+
+        if(!opening.open) {
+
+            panel.style.transform = "none";
+            return;
+        }
+
+        if([1,2,6].includes(selected)) {
+
+            panel.style.transform =
+                i % 2
+                ? "translateX(-85%) translateZ(3px)"
+                : "none";
+
+        } else if(selected === 5 || selected === 4) {
+
+            panel.style.transformOrigin =
+                "center top";
+
+            panel.style.transform =
+                "rotateX(-30deg)";
+
+        } else {
+
+            panel.style.transformOrigin =
+                i % 2
+                ? "right center"
+                : "left center";
+
+            panel.style.transform =
+                i % 2
+                ? "rotateY(65deg)"
+                : "rotateY(-65deg)";
+        }
+    });
+}
 
 // Cotizador
 
-const money = n => new Intl.NumberFormat("es-AR", {
-    style: "currency",
-    currency: "ARS",
-    maximumFractionDigits: 0
-}).format(n);
+const money = value =>
+    new Intl.NumberFormat("es-AR", {
+        style: "currency",
+        currency: "ARS",
+        maximumFractionDigits: 0
+    }).format(value);
 
-function number(id, min, max) {
+function number(id,min,max) {
 
     return Math.max(
         min,
-        Math.min(max, Number($(id).value) || min)
+        Math.min(max,Number($(id).value)||min)
     );
 }
 
 function calculate() {
 
     const area =
-        number("width", 30, 600) *
-        number("height", 30, 350) / 10000;
+        number("width",30,600) *
+        number("height",30,350) / 10000;
 
     let price =
         area * products[selected].price *
         Number($("line").value) *
         Number($("glass").value);
 
-    if ($("mesh").checked) {
+    if($("mesh").checked) {
         price += area * 35000;
     }
 
-    if ($("install").checked) {
+    if($("install").checked) {
         price += 45000;
     }
 
-    price *= number("quantity", 1, 50);
+    price *= number("quantity",1,50);
 
     $("price").textContent = money(price);
 
@@ -1153,43 +1271,52 @@ function calculate() {
 }
 
 [
-    "width", "height", "quantity",
-    "line", "glass", "mesh", "install"
+    "width","height","quantity",
+    "line","glass","mesh","install"
 ].forEach(id => {
 
-    $(id).addEventListener("input", calculate);
+    $(id).addEventListener("input",calculate);
+    $(id).addEventListener("change",calculate);
 });
 
-$("add").onclick = () => {
+function addProduct() {
 
     cart.push({
+
         name: products[selected].name,
+
         details:
-            number("quantity", 1, 50) + " unidad/es · " +
-            number("width", 30, 600) + " × " +
-            number("height", 30, 350) + " cm · " +
-            $("line").selectedOptions[0].text + " · " +
-            $("glass").selectedOptions[0].text + " · " +
-            finishes[finish][0] +
-            ($("mesh").checked ? " · Mosquitero" : "") +
-            ($("install").checked ? " · Instalación" : ""),
+            number("quantity",1,50) +
+            " unidad/es · " +
+            number("width",30,600) + " × " +
+            number("height",30,350) + " cm · " +
+            $("line").selectedOptions[0].text +
+            " · " +
+            $("glass").selectedOptions[0].text +
+            " · " +
+            finishes[chosenFinishes[selected]][0] +
+            ($("mesh").checked
+                ? " · Mosquitero" : "") +
+            ($("install").checked
+                ? " · Instalación" : ""),
+
         price: calculate()
     });
 
     renderCart();
-};
+}
 
 function renderCart() {
 
     $("cart").replaceChildren();
 
-    if (!cart.length) {
+    if(!cart.length) {
 
         $("cart").textContent =
             "Todavía no agregaste aberturas.";
     }
 
-    cart.forEach((item, index) => {
+    cart.forEach((item,index) => {
 
         const row = document.createElement("div");
         row.className = "cart-row";
@@ -1197,34 +1324,35 @@ function renderCart() {
         const text = document.createElement("span");
 
         text.textContent =
-            item.name + " — " + item.details +
-            " — " + money(item.price);
+            item.name + " — " +
+            item.details + " — " +
+            money(item.price);
 
-        const remove = document.createElement("button");
+        const button = document.createElement("button");
 
-        remove.className = "pill";
-        remove.textContent = "Quitar";
+        button.className = "pill";
+        button.textContent = "Quitar";
 
-        remove.onclick = () => {
-            cart.splice(index, 1);
+        button.onclick = () => {
+
+            cart.splice(index,1);
             renderCart();
         };
 
-        row.append(text, remove);
+        row.append(text,button);
 
         $("cart").appendChild(row);
     });
 
-    const total = cart.reduce(
-        (sum, item) => sum + item.price, 0
-    );
-
-    $("total").textContent = "Total: " + money(total);
+    $("total").textContent =
+        "Total: " +
+        money(cart.reduce((s,i)=>s+i.price,0));
 }
 
-$("whatsapp").onclick = () => {
+function sendWhatsApp() {
 
-    if (!cart.length) {
+    if(!cart.length) {
+
         alert("Agregá una abertura primero.");
         return;
     }
@@ -1236,101 +1364,20 @@ $("whatsapp").onclick = () => {
             item.details + "\n" +
             money(item.price)
         ).join("\n\n") +
-        "\n\nPresupuesto estimado: " +
-        money(cart.reduce((s, i) => s + i.price, 0)) +
+        "\n\nTotal estimado: " +
+        money(cart.reduce((s,i)=>s+i.price,0)) +
         "\n¿Podrían confirmarme los precios reales?";
 
     window.open(
         "https://wa.me/" + TELEFONO +
         "?text=" + encodeURIComponent(message),
-        "_blank", "noopener"
+        "_blank"
     );
-};
-
-// Adaptación a celulares
-
-function resize() {
-
-    const w = container.clientWidth;
-    const h = container.clientHeight;
-
-    camera.aspect = w / h;
-    camera.updateProjectionMatrix();
-
-    renderer.setSize(w, h);
-}
-
-new ResizeObserver(resize).observe(container);
-
-resize();
-
-// Renderizado continuo
-
-function animate() {
-
-    requestAnimationFrame(animate);
-
-    if (cameraGoal) {
-
-        camera.position.lerp(cameraGoal, 0.065);
-
-        if (camera.position.distanceTo(cameraGoal) < 0.03) {
-            cameraGoal = null;
-        }
-    }
-
-    openings.forEach((opening, id) => {
-
-        opening.moving.forEach((leaf, i) => {
-
-            let targetX = leaf.original;
-            let targetZ = 0;
-            let targetRotation = 0;
-
-            if (opening.open) {
-
-                if (id === 0 || id === 7) {
-
-                    targetRotation = i % 2 ? -0.8 : 0.8;
-                    targetZ = 0.55;
-
-                } else if (id === 4 || id === 5) {
-
-                    targetZ = 0.4;
-
-                } else {
-
-                    targetX += i % 2 ?
-                        -opening.width * 0.2 : 0;
-                    targetZ = i % 2 ? 0.12 : 0;
-                }
-            }
-
-            leaf.mesh.position.x = THREE.MathUtils.lerp(
-                leaf.mesh.position.x, targetX, 0.08
-            );
-
-            leaf.mesh.position.z = THREE.MathUtils.lerp(
-                leaf.mesh.position.z, targetZ, 0.08
-            );
-
-            leaf.mesh.rotation.y = THREE.MathUtils.lerp(
-                leaf.mesh.rotation.y, targetRotation, 0.08
-            );
-        });
-    });
-
-    controls.update();
-
-    renderer.render(scene, camera);
 }
 
 choose(0);
 renderCart();
-
-$("swatches").children[4].click();
-
-animate();
+updateWorld();
 
 </script>
 
