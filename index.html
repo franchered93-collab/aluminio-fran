@@ -1,0 +1,113 @@
+
+<div id="ap" style="background:#f5f6f7;color:#263039;font-family:'Manrope','Segoe UI',Arial,sans-serif;border-radius:18px;overflow:hidden">
+<style>
+#ap *{box-sizing:border-box}
+#ap button,#ap select,#ap input{font:inherit}
+#ap button{cursor:pointer;transition:transform .2s,box-shadow .2s,background .2s}
+#ap button:hover{transform:translateY(-2px);box-shadow:0 5px 15px #25374920}
+#ap .pill{border:1px solid #d6dce1;border-radius:40px;background:linear-gradient(145deg,#fff,#e8ecef);padding:11px 15px;color:#44515c;font-size:11px}
+#ap .pill.active{background:#34414c;color:#fff;border-color:#34414c}
+#ap .swatch{width:36px;height:36px;border-radius:50%;border:3px solid white;box-shadow:0 0 0 1px #ccd1d6}
+#ap .swatch.active{box-shadow:0 0 0 2px #34414c}
+#ap select,#ap input[type=number]{width:100%;padding:12px;border:1px solid #dce1e5;border-radius:12px;background:#f8f9fa;color:#34414c;font-size:13px}
+#ap .mainbutton{background:linear-gradient(110deg,#56636d,#26343f 48%,#687781);color:white;border:1px solid #56636d;border-radius:30px;padding:15px 20px;font-weight:600;width:100%;font-size:13px}
+#ap .field{font-size:11px;color:#67737c;display:flex;flex-direction:column;gap:7px}
+</style>
+<div style="display:flex;align-items:center;justify-content:space-between;padding:23px 6%;background:linear-gradient(115deg,#fff 10%,#e1e5e8 50%,#fafafa 75%,#dce1e5);border-bottom:1px solid #fff">
+<div style="font-size:26px;letter-spacing:5px;font-weight:300">ALU<strong>360</strong><div style="font-size:8px;letter-spacing:3px;margin-top:5px">ARCHITECTURAL COLLECTION</div></div>
+<div style="font-size:10px;letter-spacing:1px">ESTUDIO 01</div>
+</div>
+<div style="text-align:center;padding:35px 20px 8px">
+<div style="font-size:10px;letter-spacing:4px;color:#7b8790">DISEÑO · PRECISIÓN · CALIDAD</div>
+<div style="font-size:clamp(30px,6vw,46px);letter-spacing:-1.8px;line-height:1.1;margin:16px 0;font-weight:300">La arquitectura<br><strong>de tus espacios.</strong></div>
+<div style="font-size:13px;color:#7c8790;line-height:1.6">Explorá. Personalizá. Cotizá.<br>Una nueva forma de elegir tus aberturas.</div>
+</div>
+<div style="margin:15px;border-radius:24px;background:radial-gradient(ellipse at 40% 20%,#fff,#e0e5e9);border:1px solid #fff;box-shadow:0 12px 30px #35445312;overflow:hidden">
+<div style="display:flex;justify-content:space-between;padding:18px 20px;font-size:10px;letter-spacing:1.5px;color:#667580"><span>RESIDENCIA / 01</span><span>VISTA 360°</span></div>
+<canvas id="apcanvas" style="width:100%;height:310px;display:block;touch-action:none;cursor:grab"></canvas>
+<div style="display:flex;justify-content:center;gap:8px;padding:0 15px 18px;flex-wrap:wrap">
+<button class="pill" id="apleft">↶</button><button class="pill" id="apfront">Frente</button><button class="pill" id="apside">Lateral</button><button class="pill" id="apback">Contrafrente</button><button class="pill" id="apright">↷</button><button class="pill" id="apzoom">＋</button>
+</div>
+</div>
+<div style="text-align:center;color:#87919a;font-size:11px;margin:15px">Arrastrá la vivienda o tocá los puntos numerados.</div>
+<div id="aptypes" style="display:flex;flex-wrap:wrap;justify-content:center;gap:7px;padding:10px 15px 20px"></div>
+<div style="background:#fff;border-radius:24px;margin:15px;padding:23px;box-shadow:0 10px 35px #2638490b">
+<div style="font-size:10px;letter-spacing:2px;color:#8d99a2">TU CONFIGURACIÓN PERSONALIZADA</div>
+<div id="apname" style="font-size:27px;font-weight:500;letter-spacing:-1px;margin:12px 0"></div>
+<canvas id="apdetail" style="width:100%;height:180px;background:#f4f6f7;border-radius:18px;display:block"></canvas>
+<div style="display:flex;justify-content:space-between;align-items:center;margin:22px 0 12px"><span style="font-size:12px;font-weight:600">Terminación</span><span id="apfinish" style="font-size:11px;color:#77838d"></span></div>
+<div id="apswatches" style="display:flex;gap:15px;margin-bottom:24px"></div>
+<div style="display:grid;grid-template-columns:1fr 1fr;gap:15px">
+<label class="field">Línea de aluminio<select id="apline"><option value=".8">Herrero</option><option value="1" selected>Módena</option><option value="1.45">A30 New</option><option value="1.8">A40</option><option value="2.2">RPT</option></select></label>
+<label class="field">Tipo de vidrio<select id="apglass"><option value="1">Simple</option><option value="1.6">DVH</option></select></label>
+<label class="field">Ancho (cm)<input id="apw" type="number" min="30" max="600" value="150"></label>
+<label class="field">Alto (cm)<input id="aph" type="number" min="30" max="350" value="110"></label>
+<label class="field">Cantidad<input id="apqty" type="number" min="1" max="30" value="1"></label>
+<div style="font-size:12px;display:flex;flex-direction:column;justify-content:center;gap:10px"><label><input type="checkbox" id="apmesh" style="accent-color:#445563"> Mosquitero</label><label><input type="checkbox" id="apinstall" style="accent-color:#445563"> Instalación</label></div>
+</div>
+<div style="margin-top:24px;border-top:1px solid #e4e8eb;padding-top:20px">
+<div style="font-size:11px;color:#82909b">PRESUPUESTO ESTIMADO</div>
+<div id="apprice" style="font-size:37px;letter-spacing:-1.5px;font-weight:500;margin:8px 0"></div>
+<div style="font-size:10px;color:#7c8993;margin-bottom:18px">Precio ilustrativo · ARS</div>
+<button class="mainbutton" id="apadd">Agregar a mi proyecto ＋</button>
+</div>
+</div>
+<div style="margin:15px;padding:22px;background:linear-gradient(120deg,#e4e8eb,#fff,#e3e7ea);border-radius:24px;border:1px solid white">
+<div style="font-size:20px;font-weight:500">Mi proyecto</div>
+<div id="apcart" style="font-size:12px;color:#667580;margin:15px 0"></div>
+<div id="aptotal" style="font-size:27px;margin-bottom:16px;font-weight:600"></div>
+<button class="mainbutton" id="apcontact">Preparar consulta comercial ↗</button>
+<div id="apmessage" style="font-size:12px;white-space:pre-wrap;margin-top:12px"></div>
+</div>
+<div style="text-align:center;font-size:9px;letter-spacing:2px;color:#8a959e;padding:20px">ALU360 — DESIGN EXPERIENCE 2027</div>
+</div>
+<script>
+(()=>{
+const $=id=>document.getElementById(id);
+const products=[
+['Corrediza',150,110,135000,-2,1.7,2.52,0],
+['Puerta de ingreso',100,210,170000,0,1.2,2.52,0],
+['Puerta ventana',240,210,155000,2,1.3,2.52,0],
+['Paño fijo',180,150,110000,-1.5,4,2.02,0],
+['Oscilobatiente',120,130,190000,1.3,4,2.02,0],
+['Proyectante',80,60,160000,2.72,4,-.7,1],
+['Cerramiento',300,220,175000,0,1.4,-2.52,2],
+['Ventana de abrir',120,120,145000,-3.02,1.7,0,3]
+];
+const finishes=[['Negro mate','#283138'],['Anodizado natural','#b7c1c9'],['Blanco perla','#f0efeb'],['Gris grafito','#69727a'],['Símil madera','#9d7958']];
+let selected=0,finish=1,angle=30,zoom=1,cart=[],hits=[],drag=false,last=0,moved=false;
+const money=n=>'$'+Math.round(n).toLocaleString('es-AR');
+products.forEach((p,i)=>{let b=document.createElement('button');b.className='pill';b.textContent=p[0];b.onclick=()=>choose(i);$('aptypes').append(b)});
+finishes.forEach((f,i)=>{let b=document.createElement('button');b.className='swatch';b.title=f[0];b.style.background=`linear-gradient(135deg,${f[1]},#ffffff80,${f[1]})`;b.onclick=()=>{finish=i;update()};$('apswatches').append(b)});
+function choose(i){selected=i;$('apname').textContent=products[i][0];$('apw').value=products[i][1];$('aph').value=products[i][2];[...$('aptypes').children].forEach((b,j)=>b.classList.toggle('active',i===j));update()}
+function draw(){
+let c=$('apcanvas'),w=c.clientWidth,h=c.clientHeight,r=Math.min(devicePixelRatio||1,2);c.width=w*r;c.height=h*r;let x=c.getContext('2d');x.scale(r,r);
+let a=angle*Math.PI/180,ca=Math.cos(a),sa=Math.sin(a),s=Math.min(w/10.3,h/7.8)*zoom,faces=[];
+function pr(p){let X=p[0]*ca-p[2]*sa,Z=p[0]*sa+p[2]*ca;return[w/2+X*s,h*.76-p[1]*s+Z*s*.35,Z]}
+function poly(v,col){let q=v.map(pr);faces.push({q,col,z:q.reduce((n,p)=>n+p[2],0)/q.length})}
+function box(a,b,c,A,B,C,col){let v=[[a,b,c],[A,b,c],[A,B,c],[a,B,c],[a,b,C],[A,b,C],[A,B,C],[a,B,C]];[[0,1,2,3],[4,5,6,7],[0,4,7,3],[1,5,6,2],[3,2,6,7]].forEach((f,i)=>poly(f.map(j=>v[j]),Array.isArray(col)?col[i]:col))}
+x.fillStyle='#66788815';x.beginPath();x.ellipse(w/2,h*.81,s*4.4,s*.85,0,0,7);x.fill();
+let wall=['#d0d3d3','#faf9f4','#b9c0c3','#e1e3e2','#ffffff'];
+box(-4,-.16,-3.4,4,0,3.4,['#a3a9aa','#b9c0bd','#9da7a5','#b0b8b6','#d1d7d0']);
+box(-3.25,0,-2.75,3.25,.13,2.75,'#c3c8ca');
+box(-3,.13,-2.5,3,2.85,2.5,wall);
+box(-2.7,2.85,-2,2.7,5.1,2,wall);
+box(-3.2,2.75,-2.7,3.2,2.98,2.7,['#aab1b6','#e4e7e8','#a9b1b7','#c9d0d4','#fff']);
+box(-2.9,5.1,-2.2,2.9,5.33,2.2,wall);
+function opening(i,x,y,z,W,H,side,n){
+function rect(u,v,U,V,col,o){let p=side===0?[[x+u,y+v,z+o],[x+U,y+v,z+o],[x+U,y+V,z+o],[x+u,y+V,z+o]]:side===2?[[x+u,y+v,z-o],[x+U,y+v,z-o],[x+U,y+V,z-o],[x+u,y+V,z-o]]:side===1?[[x+o,y+v,z+u],[x+o,y+v,z+U],[x+o,y+V,z+U],[x+o,y+V,z+u]]:[[x-o,y+v,z+u],[x-o,y+v,z+U],[x-o,y+V,z+U],[x-o,y+V,z+u]];poly(p,col)}
+let frame=i===selected?finishes[finish][1]:'#3d484f';
+rect(0,0,W,H,frame,.01);
+rect(.06,.06,W-.06,H-.06,i===1?'#9c8166':'#718c9a',.02);
+if(i!==1){rect(.1,.1,W*.42,H-.1,'#a9c0cb',.03);rect(W*.45,.1,W*.49,H-.1,'#d1e0e6',.031)}
+for(let k=1;k<n;k++)rect(W*k/n-.035,.05,W*k/n+.035,H-.05,frame,.04);
+}
+opening(0,-2.8,1.05,2.52,1.65,1.25,0,2);
+opening(1,-.5,.13,2.52,1,2.2,0,1);
+opening(2,.8,.13,2.52,2,2.25,0,2);
+opening(3,-2.4,3.25,2.02,1.9,1.5,0,1);
+opening(4,.3,3.25,2.02,2,1.5,0,2);
+opening(5,2.72,3.75,-1.2,1.1,.8,1,1);
+opening(6,-2.5,.13,-2.52,5,2.4,2,4);
+opening(7,-3.02,1,-.9,1.8,1.4,3,2);
+for(let k=0;k<9;k++)box
